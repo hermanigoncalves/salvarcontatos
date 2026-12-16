@@ -1,13 +1,9 @@
 {
-  "name": "salvarcontatos",
-  "version": "2.0.0",
+  "name": "contatoflow",
+  "version": "2.1.0",
   "private": true,
-  "scripts": {
-    "start": "node index.js"
-  },
-  "dependencies": {
-    "express": "^4.21.2",
-    "venom-bot": "^5.3.0",
-    "xlsx": "^0.18.5"
-  }
+  "description": "Exportador local de contatos WhatsApp",
+  "scripts": {"start": "node index.js"},
+  "engines": {"node": ">=20"},
+  "dependencies": {"@wppconnect-team/wppconnect": "^1.37.0", "express": "^4.21.2", "xlsx": "^0.18.5"}
 }

@@ -1,4 +1,8 @@
+<p align="center"><img src="assets/logo.svg" alt="ContatoFlow" width="650"></p>
+
 # ContatoFlow
+
+![License: MIT](https://img.shields.io/badge/license-MIT-35cda0) ![Node.js](https://img.shields.io/badge/Node.js-20%2B-2f855a) ![Status](https://img.shields.io/badge/status-MVP-yellow)
 
 **Organize e exporte contatos do WhatsApp em uma interface local.**
 
@@ -45,10 +49,14 @@ Os contatos exportados são mantidos em memória durante a execução. O aplicat
 - Não há validação automática em massa nem envio de mensagens neste projeto.
 - Não exponha a aplicação à rede pública sem autenticação e revisão de segurança.
 - Utilize dados pessoais somente com fundamento legal adequado e respeito à LGPD.
-- Antes de apresentar o repositório como portfólio, **remova dados pessoais históricos de arquivos e commits**. Arquivos antigos podem continuar visíveis no histórico mesmo após exclusão.
+- **AVISO DE PRIVACIDADE:** os arquivos de contatos foram excluídos da versão atual, mas o commit histórico de 05/01/2025 ainda contém números de telefone. O histórico precisa ser saneado antes de considerar o repositório livre de dados pessoais. Não faça fork nem redistribua esses dados.
 
 ## Estado do projeto
 
 **MVP em desenvolvimento.** A migração do código para WPPConnect foi realizada, mas **ainda falta testar em um computador real** a instalação, o QR Code, a sessão, a extração, a verificação e os três formatos de exportação. Não é uma versão homologada.
 
 Desenvolvido pela **H&B Tecnologia**.
+
+## Código aberto
+
+Distribuído sob a [licença MIT](LICENSE). Contribuições e correções são bem-vindas. A licença cobre o código, **não** autoriza o uso ou divulgação de dados pessoais de terceiros.

@@ -1,31 +1,54 @@
-# ContatoFlow — Exportador de contatos WhatsApp
+# ContatoFlow
 
-Interface web responsiva para conectar ao WhatsApp via Venom Bot, listar contatos, eliminar duplicidades por telefone e exportar em CSV, XLSX ou JSON.
+**Organize e exporte contatos do WhatsApp em uma interface local.**
 
-## Recursos
-- QR Code de autenticação exibido na interface
-- Nome e telefone organizados e pesquisáveis
-- Deduplicação por telefone normalizado
-- Exportação sob demanda
-- Interface escura responsiva
+Projeto demonstrativo da **H&B Tecnologia** construído com Node.js, Express e WPPConnect. O painel apresenta o QR Code de conexão, coleta os contatos acessíveis à sessão, remove números repetidos e exporta os resultados.
 
-## Executar
-Requer Node.js 20+ e ambiente compatível com Chromium/Puppeteer.
+## Funcionalidades
+
+- Conexão do WhatsApp pelo QR Code exibido no navegador.
+- Listagem com busca por nome ou telefone.
+- Normalização básica e deduplicação por número.
+- Exportação em **CSV**, **Excel (.xlsx)** e **JSON**.
+- Consulta **individual** de registro de número no WhatsApp, com resultados: registrado, não registrado ou inconclusivo.
+- Interface responsiva em tema escuro.
+
+## Executar localmente (Windows, macOS ou Linux)
+
+Requer **Node.js 20+**, npm e ambiente compatível com Chromium/Puppeteer.
 
 ```bash
 npm install
 npm start
 ```
 
-Abra http://localhost:3000 e clique em **Iniciar conexão**. Defina `PORT` para alterar a porta.
+Abra **http://localhost:3000**, clique em **Iniciar conexão** e leia o QR Code em *WhatsApp > Aparelhos conectados > Conectar aparelho*. Depois clique em **Carregar contatos**.
 
-## Deploy com EasyPanel
-Crie um serviço Node.js apontando para este repositório, configure porta 3000, HTTPS e volume persistente para os dados de sessão do Venom. Para publicação externa, **proteja o painel com autenticação** (por exemplo, acesso privado via Tailscale ou proxy autenticado). Não exponha endpoints de exportação na internet sem proteção.
+A aplicação escuta apenas em `127.0.0.1`, por padrão. Defina `PORT` se precisar mudar a porta.
 
-## Privacidade e segurança
-Este repositório já continha arquivos de contatos; remova dados pessoais do repositório e do histórico antes de usá-lo como portfólio público. Não comite sessões, tokens ou exportações. Use apenas com consentimento e base legal apropriada, respeitando a LGPD e os termos do WhatsApp. Venom Bot é integração não oficial e pode sofrer bloqueios ou incompatibilidades.
+## Como funciona
 
-## Limitações
-A lista retornada por `getAllContacts` depende da sessão e da versão do Venom; não garante todos os contatos da agenda do celular. A exportação usa o conjunto em memória da última coleta. Este MVP não possui autenticação própria e não deve ser publicado sem controle de acesso.
+```text
+Navegador local -> Express -> WPPConnect -> sessão WhatsApp
+                                  |
+                                  +-> contatos -> deduplicação -> CSV/XLSX/JSON
+                                  +-> consulta individual de número
+```
 
-Desenvolvido como projeto de portfólio da H&B Tecnologia.
+Os contatos exportados são mantidos em memória durante a execução. O aplicativo não precisa de VPS, Supabase ou PostgreSQL. As credenciais de sessão podem ser persistidas localmente pela biblioteca e **não devem ser enviadas ao GitHub**.
+
+## Limitações e cuidados
+
+- WPPConnect utiliza integração **não oficial** com WhatsApp Web; a compatibilidade pode mudar sem aviso.
+- A coleta depende dos contatos efetivamente disponíveis na sessão, não necessariamente de toda a agenda do celular.
+- A consulta de registro **não comprova identidade, atividade ou consentimento**. Falhas são classificadas como inconclusivas.
+- Não há validação automática em massa nem envio de mensagens neste projeto.
+- Não exponha a aplicação à rede pública sem autenticação e revisão de segurança.
+- Utilize dados pessoais somente com fundamento legal adequado e respeito à LGPD.
+- Antes de apresentar o repositório como portfólio, **remova dados pessoais históricos de arquivos e commits**. Arquivos antigos podem continuar visíveis no histórico mesmo após exclusão.
+
+## Estado do projeto
+
+**MVP em desenvolvimento.** A migração do código para WPPConnect foi realizada, mas **ainda falta testar em um computador real** a instalação, o QR Code, a sessão, a extração, a verificação e os três formatos de exportação. Não é uma versão homologada.
+
+Desenvolvido pela **H&B Tecnologia**.
